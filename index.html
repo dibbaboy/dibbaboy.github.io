@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Block City: Palm Harbor | Free block puzzle + city builder</title>
+<meta name="description" content="Clear lines in a relaxing 8x8 block puzzle, earn coins and build your own seaside city. Free on iPhone.">
+<meta name="theme-color" content="#0f1a3a">
+<meta name="apple-itunes-app" content="app-id=6840217726">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Block City: Palm Harbor">
+<meta property="og:description" content="Clear lines. Build your seaside city. Free on iPhone.">
+<meta property="og:image" content="https://dibbaboy.github.io/img/og-cover.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+  :root{
+    --navy:#0f1a3a; --navy2:#172554; --gold:#ffc83d; --orange:#ff7a2f; --pink:#ff4f7b;
+    --teal:#2ee6c5; --text:#ffffff; --muted:#c7d2fe;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;
+    color:var(--text);
+    background:radial-gradient(1200px 600px at 50% -10%,#2b4cc4 0%,transparent 60%),
+               linear-gradient(180deg,var(--navy2) 0%,var(--navy) 55%,#0a1230 100%);
+    min-height:100vh; line-height:1.4;
+  }
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none}
+  .brand img{width:40px;height:40px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .lang{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;
+        border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding:18px 0 34px;text-align:center}
+  .badge{display:inline-block;background:rgba(46,230,197,.15);color:var(--teal);border:1px solid rgba(46,230,197,.45);
+         border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.3px;margin-bottom:14px}
+  h1{font-size:clamp(34px,9vw,58px);line-height:1.05;font-weight:900;letter-spacing:-.5px}
+  h1 .g{background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:clamp(16px,4.3vw,20px);margin:14px auto 22px;max-width:520px}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;
+       background:#000;color:#fff;border:2px solid #fff;border-radius:16px;padding:12px 26px 12px 20px;
+       box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .15s ease}
+  .cta:active{transform:scale(.97)}
+  .cta svg{width:30px;height:30px;flex:none}
+  .cta .t{display:flex;flex-direction:column;text-align:start;line-height:1.1}
+  .cta .t small{font-size:12px;opacity:.9}
+  .cta .t b{font-size:22px;font-weight:700}
+  .free{margin-top:12px;font-size:14px;color:var(--muted)}
+  .free b{color:var(--gold)}
+
+  .phone{position:relative;margin:0 auto;width:min(300px,78vw);aspect-ratio:9/16;border-radius:34px;padding:8px;
+         background:linear-gradient(145deg,#3b4a7a,#0b1026);box-shadow:0 25px 60px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.08)}
+  .phone video{width:100%;height:100%;object-fit:cover;border-radius:27px;display:block;background:#000}
+
+  /* features */
+  section{padding:34px 0}
+  h2{text-align:center;font-size:clamp(26px,6.5vw,38px);font-weight:900;margin-bottom:8px}
+  .h2sub{text-align:center;color:var(--muted);margin-bottom:24px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px}
+  .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px 10px;text-align:center}
+  .step .n{font-size:26px}
+  .step b{display:block;font-size:15px;margin-top:6px}
+  .step span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+
+  .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;margin:0 -20px;
+         -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots img{flex:none;width:min(230px,62vw);aspect-ratio:540/1174;object-fit:cover;border-radius:22px;scroll-snap-align:center;
+             box-shadow:0 12px 30px rgba(0,0,0,.45)}
+  .hint{text-align:center;font-size:13px;color:var(--muted)}
+
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px}
+  .fact b{display:block;font-size:24px;color:var(--gold);font-weight:900}
+  .fact span{color:var(--muted);font-size:14px}
+
+  .final{text-align:center;background:linear-gradient(135deg,var(--orange),var(--pink));border-radius:28px;padding:34px 20px;margin:10px 0 30px;
+         box-shadow:0 20px 50px rgba(255,79,123,.25)}
+  .final h2{margin-bottom:6px}
+  .final p{margin-bottom:20px;font-size:17px}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 0 110px}
+  footer a{margin:0 8px}
+
+  /* sticky download bar on phones */
+  .sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+          background:rgba(10,18,48,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+          border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:12px;z-index:10;
+          transform:translateY(110%);transition:transform .25s ease}
+  .sticky.show{transform:none}
+  .sticky img{width:44px;height:44px;border-radius:11px}
+  .sticky .s{flex:1;min-width:0}
+  .sticky .s b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sticky .s span{font-size:12.5px;color:var(--muted)}
+  .sticky a{background:linear-gradient(90deg,var(--gold),var(--orange));color:#1b1300;text-decoration:none;font-weight:800;
+            border-radius:999px;padding:11px 20px;font-size:15px;white-space:nowrap}
+
+  @media (min-width:820px){
+    .hero{grid-template-columns:1.1fr .9fr;text-align:start;padding:40px 0 50px}
+    .sub{margin-left:0;margin-right:0}
+    [dir=rtl] .sub{margin-right:0}
+    .facts{grid-template-columns:repeat(4,1fr)}
+    .shots{justify-content:center}
+    .sticky{display:none}
+    footer{padding-bottom:30px}
+  }
+  [dir=rtl] body{letter-spacing:0}
+  [dir=rtl] h1{letter-spacing:0;line-height:1.25}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top"><img src="img/icon.png" alt="" width="40" height="40"><span data-i="brand">Block City: Palm Harbor</span></a>
+    <button class="lang" id="lang" type="button">العربية</button>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <div class="badge" data-i="badge">FREE ON IPHONE · NO SIGN-UP</div>
+        <h1><span data-i="h1a">Clear lines.</span><br><span class="g" data-i="h1b">Build your seaside city.</span></h1>
+        <p class="sub" data-i="sub">A relaxing 8×8 block puzzle where every line you clear earns coins to build villas, shops and towers by the sea.</p>
+        <a class="cta store" href="https://apps.apple.com/app/id6840217726">
+          <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.3-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+          <span class="t"><small data-i="cta1">Download on the</small><b data-i="cta2">App Store</b></span>
+        </a>
+        <p class="free" data-i-html="free"><b>Free</b> · Made for iPhone · Plays offline</p>
+      </div>
+      <div class="phone">
+        <video src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Gameplay video"></video>
+      </div>
+    </div>
+
+    <section>
+      <h2 data-i="howT">How it works</h2>
+      <p class="h2sub" data-i="howS">Puzzle by day, landlord by night.</p>
+      <div class="steps">
+        <div class="step"><div class="n">🧩</div><b data-i="s1">Clear lines</b><span data-i="s1s">Drop blocks, fill rows</span></div>
+        <div class="step"><div class="n">🪙</div><b data-i="s2">Earn coins</b><span data-i="s2s">Combos pay more</span></div>
+        <div class="step"><div class="n">🏝️</div><b data-i="s3">Build your city</b><span data-i="s3s">It pays rent every hour</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i="seeT">See it in action</h2>
+      <p class="h2sub" data-i="seeS">Swipe to see more</p>
+      <div class="shots">
+        <img src="img/1-puzzle.jpg" alt="Block puzzle board" loading="lazy">
+        <img src="img/2-build-town.jpg" alt="Build your town" loading="lazy">
+        <img src="img/3-rent.jpg" alt="Collect rent every hour" loading="lazy">
+        <img src="img/5-builders.jpg" alt="Builders at work" loading="lazy">
+        <img src="img/6-goals.jpg" alt="Level goals" loading="lazy">
+        <img src="img/8-decorate.jpg" alt="Decorate your streets" loading="lazy">
+      </div>
+    </section>
+
+    <section>
+      <div class="facts">
+        <div class="fact"><b>30</b><span data-i="f1">levels of city goals</span></div>
+        <div class="fact"><b>17</b><span data-i="f2">buildings to unlock</span></div>
+        <div class="fact"><b>8×8</b><span data-i="f3">classic, calm puzzle</span></div>
+        <div class="fact"><b>0</b><span data-i="f4">sign-ups needed</span></div>
+      </div>
+    </section>
+
+    <div class="final">
+      <h2 data-i="endT">Your town is waiting 🏝️</h2>
+      <p data-i="endS">Free to play on iPhone. Start building in seconds.</p>
+      <a class="cta store" href="https://apps.apple.com/app/id6840217726">
+        <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.740-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.130.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.3-3.51zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+        <span class="t"><small data-i="cta1">Download on the</small><b data-i="cta2">App Store</b></span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div><a href="https://sites.google.com/view/blockcity-palmharbor" data-i="sup">Support</a>·<a href="https://sites.google.com/view/blockcity-palmharbor/privacy-policy" data-i="priv">Privacy Policy</a></div>
+    <div style="margin-top:8px">© 2026 Block City Games</div>
+  </footer>
+</div>
+
+<div class="sticky" id="sticky">
+  <img src="img/icon.png" alt="">
+  <div class="s"><b>Block City: Palm Harbor</b><span data-i="stS">Free · Block puzzle + city builder</span></div>
+  <a class="store" href="https://apps.apple.com/app/id6840217726" data-i="stB">Get</a>
+</div>
+
+<script>
+  var AR = {
+    brand:"بلوك سيتي: بالم هاربر",
+    badge:"مجانية على الآيفون · بدون تسجيل",
+    h1a:"امسح الصفوف.", h1b:"وابنِ مدينتك الساحلية.",
+    sub:"لعبة ألغاز مكعبات 8×8 هادئة، كل صف تمسحه يمنحك عملات لبناء الفلل والمحلات والأبراج على البحر.",
+    cta1:"حمّلها من", cta2:"App Store",
+    free:"<b>مجانية</b> · مصممة للآيفون · تعمل بدون إنترنت",
+    howT:"كيف تلعب", howS:"ألغاز في النهار، ومالك عقارات في الليل.",
+    s1:"امسح الصفوف", s1s:"ضع المكعبات واملأ الصفوف",
+    s2:"اجمع العملات", s2s:"الكومبو يعطيك أكثر",
+    s3:"ابنِ مدينتك", s3s:"تدفع لك إيجاراً كل ساعة",
+    seeT:"شاهد اللعبة", seeS:"اسحب لمشاهدة المزيد",
+    f1:"مستوى من أهداف المدينة", f2:"مبنى يمكنك فتحه", f3:"ألغاز كلاسيكية هادئة", f4:"لا حاجة للتسجيل",
+    endT:"مدينتك بانتظارك 🏝️", endS:"مجانية على الآيفون. ابدأ البناء خلال ثوانٍ.",
+    sup:"الدعم", priv:"سياسة الخصوصية",
+    stS:"مجانية · ألغاز مكعبات + بناء مدينة", stB:"تحميل"
+  };
+  var EN = {};
+  document.querySelectorAll("[data-i]").forEach(function(e){EN[e.dataset.i]=e.textContent});
+  document.querySelectorAll("[data-i-html]").forEach(function(e){EN[e.dataset.iHtml]=e.innerHTML});
+  EN.title=document.title;
+
+  function setLang(l){
+    var t = l==="ar"?AR:EN;
+    document.documentElement.lang = l; document.documentElement.dir = l==="ar"?"rtl":"ltr";
+    document.querySelectorAll("[data-i]").forEach(function(e){ if(t[e.dataset.i]) e.textContent=t[e.dataset.i]; });
+    document.querySelectorAll("[data-i-html]").forEach(function(e){ if(t[e.dataset.iHtml]) e.innerHTML=t[e.dataset.iHtml]; });
+    document.title = l==="ar" ? "بلوك سيتي: بالم هاربر | ألغاز مكعبات وبناء مدينة" : EN.title;
+    document.getElementById("lang").textContent = l==="ar" ? "English" : "العربية";
+  }
+  var start = (new URLSearchParams(location.search).get("lang")) ||
+              ((navigator.language||"").toLowerCase().indexOf("ar")===0 ? "ar" : "en");
+  setLang(start);
+  document.getElementById("lang").onclick=function(){ setLang(document.documentElement.lang==="ar"?"en":"ar"); };
+
+  /* App Store campaign link: Apple counts ct only together with the provider token pt
+     (App Store Connect → Analytics → Campaigns). Visits without a tag count as "landing". */
+  var p = new URLSearchParams(location.search), ct = p.get("utm_campaign") || p.get("ct") || "landing";
+  document.querySelectorAll("a.store").forEach(function(a){
+    a.href = "https://apps.apple.com/app/apple-store/id6840217726?pt=129881804&ct=" +
+             encodeURIComponent(ct.slice(0,40)) + "&mt=8";
+  });
+
+  /* sticky download bar appears after the first button scrolls away */
+  var first = document.querySelector(".hero .cta"), bar = document.getElementById("sticky");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){ bar.classList.toggle("show", !es[0].isIntersecting); }).observe(first);
+  }
+</script>
+</body>
+</html>
